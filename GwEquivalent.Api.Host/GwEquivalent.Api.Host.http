@@ -1,0 +1,6 @@
+@GwEquivalent.Api.Host_HostAddress = http://localhost:5082
+
+GET {{GwEquivalent.Api.Host_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

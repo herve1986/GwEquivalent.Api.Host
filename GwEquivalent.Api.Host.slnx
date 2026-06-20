@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Src/">
+    <Project Path="GwEquivalent.Api.Host/GwEquivalent.Api.Host.csproj" />
+    <Project Path="GwEquivalent.Application/GwEquivalent.Application.csproj" Id="1e1beaca-e173-43c7-b219-2ed8aec09a1b" />
+    <Project Path="GwEquivalent.Domain/GwEquivalent.Domain.csproj" />
+    <Project Path="GwEquivalent.Infrastructure/GwEquivalent.Infrastructure.csproj" Id="5ffe9568-3c94-41bb-9e15-58a78792bc31" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="GwEquivalent.Application.Tests/GwEquivalent.Application.Tests.csproj" Id="667a56c3-a92e-4cda-977e-2c8efd7612f6" />
+  </Folder>
+</Solution>
