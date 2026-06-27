@@ -1,10 +1,9 @@
 ﻿using GwEquivalent.Domain.Entities.Armies;
-using GwEquivalent.Domain.Entities.Miniatures;
+using GwEquivalent.Domain.Entities.Quotes;
 using GwEquivalent.Domain.Entities.Universes;
 using GwEquivalent.Domain.Entities.Users;
 using GwEquivalent.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
-using System.ComponentModel;
 
 namespace GwEquivalent.Infrastructure.Persistences;
 
@@ -140,7 +139,7 @@ public class DbInitializer
             Faction = EFaction.Loyalistes,
         };
         army5.AddMiniature(
-            name: "Sons of Horus Legionary",
+            name: "Legionaires",
             description: "Un mec avec des bionique",
             image: null
         );
@@ -177,6 +176,82 @@ public class DbInitializer
         };
 
         context.Set<User>().AddRange(user1, user2);
+
+        // Quotes
+        var quote1 = new Quote
+        {
+            Text = "Vous craignez la mort. Moi, je lui ai donné un royaume.",
+            Author = "Mortarion",
+            UniverseId = universe1.Id
+        };
+
+        var quote2 = new Quote
+        {
+            Text = "Nous ne combattons pas pour la gloire. Nous combattons parce que l’Empereur doit survivre.",
+            Author = "Adeptus Custodes",
+            UniverseId = universe1.Id
+        };
+
+        var quote3 = new Quote
+        {
+            Text = "La vie est une erreur temporaire. Nous sommes sa correction.",
+            Author = "Nécron",
+            UniverseId = universe1.Id
+        };
+
+        var quote4 = new Quote
+        {
+            Text = "Forgés par l’orage, brisés par la guerre, reforgés pour la victoire.",
+            Author = "Stormcast Eternals",
+            UniverseId = universe2.Id
+        };
+
+        var quote5 = new Quote
+        {
+            Text = "Le sang parle plus fort que les prières.",
+            Author = "Blades of Khorne",
+            UniverseId = universe2.Id
+        };
+
+        var quote6 = new Quote
+        {
+            Text = "Nous sommes les regrets que les vivants refusent d’enterrer.",
+            Author = "Nighthaunt",
+            UniverseId = universe2.Id
+        };
+
+        var quote7 = new Quote
+        {
+            Text = "On n’a pas besoin d’un plan quand on a assez de haches.",
+            Author = "Orruk Warclan",
+            UniverseId = universe2.Id
+        };
+
+        var quote8 = new Quote
+        {
+            Text = "La faiblesse est une infection. Le fer est son remède.",
+            Author = "Iron Hands",
+            UniverseId = universe3.Id
+        };
+
+        var quote9 = new Quote
+        {
+            Text = "La perfection n’est pas un but. C’est une obsession.",
+            Author = "Emperor's Children",
+            UniverseId = universe3.Id
+        };
+
+        context.Set<Quote>().AddRange(
+            quote1,
+            quote2,
+            quote3,
+            quote4,
+            quote5,
+            quote6,
+            quote7,
+            quote8,
+            quote9
+        );
 
         context.SaveChanges();
     }

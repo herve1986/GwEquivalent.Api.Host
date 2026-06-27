@@ -27,8 +27,6 @@ public static class Get
         public string description { get; set; }
     }
 
-
-
     public sealed class validator : AbstractValidator<Request>
     {
         public validator()
