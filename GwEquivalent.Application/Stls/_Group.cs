@@ -2,14 +2,15 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 
-namespace GwEquivalent.Application.EquivalentPictures;
+
+namespace GwEquivalent.Application.Stls;
 
 public static class _Group
 {
     public static RouteGroupBuilder MapGroup(this IEndpointRouteBuilder routeBuilder)
       => routeBuilder
-        .MapGroup("/api/EquivalentPictures")
-        .WithTags("EquivalentPictures")
-        .WithGroupName("EquivalentPictures");
-        //.RequireAuthorization();
+        .MapGroup("/api/Stls")
+        .WithTags("Stls")
+        .WithGroupName("Stls");
+    //.RequireAuthorization();
 }

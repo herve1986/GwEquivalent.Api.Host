@@ -1,13 +1,12 @@
-﻿
-
-using GwEquivalent.Domain.Entities.EquivalantPictures;
+﻿using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace GwEquivalent.Infrastructure.Persistences.Configurations;
 
-public class EquivalentPictureConfiguration : IEntityTypeConfiguration<EquivalentPicture>
+internal class StlConfiguration : IEntityTypeConfiguration<Stl> 
 {
-    public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<EquivalentPicture> builder)
+    public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Stl> builder)
     {
         builder.HasKey(ep => ep.Id);
 
@@ -15,7 +14,7 @@ public class EquivalentPictureConfiguration : IEntityTypeConfiguration<Equivalen
             .IsRequired();
 
         builder.HasOne(ep => ep.Miniature)
-            .WithMany(m => m.EquivalentPictures)
+            .WithMany(m => m.Stls)
             .HasForeignKey(ep => ep.MiniatureId);
     }
 }

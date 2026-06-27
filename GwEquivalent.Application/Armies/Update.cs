@@ -1,6 +1,4 @@
-﻿
-
-using FluentValidation;
+﻿using FluentValidation;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Armies;
@@ -19,7 +17,6 @@ public static class Update
     {
         public string Name { get; init; }
 
-        public EGame Game { get; init; }
     }
 
     public sealed class Validator : AbstractValidator<Result>
@@ -29,10 +26,6 @@ public static class Update
             RuleFor(x => x.Name)
                 .NotEmpty()
                 .WithMessage("Army name is required.");
-
-            RuleFor(x => x.Game)
-                .IsInEnum()
-                .WithMessage("Invalid game specified.");
         }
     }
 
@@ -64,7 +57,6 @@ public static class Update
             }
 
             army.Name = result.Name;
-            army.Game = result.Game;
 
             context.Set<Army>().Update(army);
 

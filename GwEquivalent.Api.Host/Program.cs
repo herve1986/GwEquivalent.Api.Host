@@ -16,11 +16,27 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors(cors =>
+{
+    var corsUrls = new List<string>();
+    builder.Configuration.GetSection("cors").Bind(corsUrls);
+    cors.AllowAnyHeader();
+    cors.AllowAnyMethod();
+    if (!corsUrls.Any())
+    {
+        cors.AllowAnyOrigin();
+        return;
+    }
+
+    cors.AllowCredentials();
+    cors.WithOrigins(corsUrls.ToArray());
+});
+
 app.UseAuthorization();
 
 app.UseSwagger();
 app.UseSwaggerUI();
-
+app.UseStaticFiles();
 app.MapEndpoints();
 
 app.Run();

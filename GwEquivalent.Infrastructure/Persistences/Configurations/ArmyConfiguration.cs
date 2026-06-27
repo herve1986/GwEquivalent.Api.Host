@@ -13,8 +13,5 @@ internal class ArmyConfiguration : IEntityTypeConfiguration<Army>
         builder.Property(a => a.Name)
             .IsRequired()
             .HasMaxLength(100);
-
-        builder.Property(a => a.Game)
-            .IsRequired();
     }
 }

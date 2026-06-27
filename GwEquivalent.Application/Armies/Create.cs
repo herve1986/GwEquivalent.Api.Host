@@ -1,12 +1,13 @@
-﻿
-
-using FluentValidation;
+﻿using FluentValidation;
+using GwEquivalent.Application.Commons.Extensions;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Armies;
 using GwEquivalent.Domain.Enums;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 
 namespace GwEquivalent.Application.Armies;
@@ -15,8 +16,16 @@ public static class Create
 {
     public record Request
     {
+        [FromForm]
         public string Name { get; init; }
-        public EGame Game { get; init; }
+        [FromForm]
+        public string Description { get; init; }
+        [FromForm]
+        public IFormFile Icon { get; init; }
+        [FromForm]
+        public EFaction Faction { get; init; }
+        [FromForm]
+        public Guid UniverseID { get; init; }
     }
 
     public sealed class Validator : AbstractValidator<Request>
@@ -24,7 +33,6 @@ public static class Create
         public Validator()
         {
             RuleFor(x => x.Name).NotEmpty();
-            RuleFor(x => x.Game).IsInEnum();
         }
     }
 
@@ -36,20 +44,32 @@ public static class Create
             return routeBuilder
                 .MapGroup()
                 .MapPost("/", Handle)
+                .DisableAntiforgery()
                 .WithName("GwEquivalent: create army")
                 .WithSummary("Create a new army")
                 .Produces<IEnumerable<Request>>();
         }
 
         public async static Task<IResult> Handle(
-            Request request,
+            [FromForm] Request request,
             IDataContext context,
+            IWebHostEnvironment env,
             CancellationToken cancellationToken)
         {
+            var uploadFolder = Path.Combine(env.WebRootPath, "uploads", "IconArmy");
+
+            var fileName = await FileStorage.SaveImageAsync(
+                request.Icon,
+                uploadFolder,
+                cancellationToken);
+
             var army = new Army
             {
-                Game = request.Game,
-                Name = request.Name 
+                Name = request.Name,
+                Description = request.Description,
+                Icon = $"/Uploads/IconArmy/{fileName}",
+                Faction = request.Faction,
+                UniverseId = request.UniverseID
             };
 
             await context.Set<Army>().AddAsync(army,cancellationToken);

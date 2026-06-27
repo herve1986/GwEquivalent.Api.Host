@@ -1,20 +1,18 @@
-﻿
-
-using FluentValidation;
+﻿using FluentValidation;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
-using GwEquivalent.Domain.Entities.EquivalantPictures;
+using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
-using static GwEquivalent.Application.EquivalentPictures.Add;
 
-namespace GwEquivalent.Application.EquivalentPictures;
 
-public class Deletecs
+namespace GwEquivalent.Application.Stls;
+
+public static class Delete
 {
     public record Request
     {
@@ -32,7 +30,7 @@ public class Deletecs
         }
     }
 
-    public class Handler : IEndpoint<Picture>
+    public class Handler : IEndpoint<Request>
     {
         public IEndpointConventionBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
         {
@@ -50,7 +48,7 @@ public class Deletecs
             IWebHostEnvironment env,
             CancellationToken cancellationToken)
         {
-            var equivalentPicture = await context.Set<EquivalentPicture>()
+            var equivalentPicture = await context.Set<Stl>()
                 .SingleOrDefaultAsync(x => x.Id == EquivalentPictureId);
 
             if (equivalentPicture is null)
@@ -67,7 +65,7 @@ public class Deletecs
                 File.Delete(physicalPath);
             }
 
-            context.Set<EquivalentPicture>().Remove(equivalentPicture);
+            context.Set<Stl>().Remove(equivalentPicture);
 
             await context.SaveChangesAsync(cancellationToken);
 
