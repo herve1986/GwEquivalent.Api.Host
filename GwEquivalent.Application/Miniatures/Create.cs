@@ -1,6 +1,4 @@
-﻿
-
-using FluentValidation;
+﻿using FluentValidation;
 using GwEquivalent.Application.Commons.Extensions;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
@@ -10,7 +8,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
-using static GwEquivalent.Application.EquivalentPictures.Add;
 
 namespace GwEquivalent.Application.Miniatures;
 
@@ -20,10 +17,10 @@ public static class Create
     {
         [FromForm]
         public string Name { get; init; }
-
+        [FromForm]
+        public string? Description { get; init; }
         [FromForm]
         public IFormFile Image { get; init; }
-
         [FromForm]
         public Guid ArmyId { get; init; }
     }
@@ -66,7 +63,8 @@ public static class Create
             var miniature = new Miniature
             {
                 Name = request.Name,
-                Image = Path.Combine("uploads/Images", fileName),
+                Description = request.Description,
+                Image = $"/Uploads/Images/{fileName}",
                 ArmyId = request.ArmyId
             };
 

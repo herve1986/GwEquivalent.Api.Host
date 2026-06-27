@@ -1,7 +1,7 @@
 ﻿using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
-using GwEquivalent.Domain.Entities.EquivalantPictures;
 using GwEquivalent.Domain.Entities.Miniatures;
+using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -36,7 +36,7 @@ public static class Delete
             CancellationToken cancellationToken)
         {
             var miniature = await context.Set<Miniature>()
-               .Include(m => m.EquivalentPictures)
+               .Include(m => m.Stls)
                .FirstOrDefaultAsync(m => m.Id == request.miniatureId, cancellationToken);
 
             if (miniature is null)
@@ -56,7 +56,7 @@ public static class Delete
             }
 
             // 2. Supprime les images stl équivalentes de la minaiture
-            foreach (var pic in miniature.EquivalentPictures)
+            foreach (var pic in miniature.Stls)
             {
                 if (!string.IsNullOrWhiteSpace(pic.ImagePath))
                 {
@@ -69,7 +69,7 @@ public static class Delete
                 }
             }
 
-            context.Set<EquivalentPicture>().RemoveRange(miniature.EquivalentPictures);
+            context.Set<Stl>().RemoveRange(miniature.Stls);
             context.Set<Miniature>().Remove(miniature);
 
             await context.SaveChangesAsync(cancellationToken);

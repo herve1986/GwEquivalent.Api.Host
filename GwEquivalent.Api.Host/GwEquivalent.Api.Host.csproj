@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\Uploads\Images\" />
+    <Folder Include="wwwroot\Uploads\IconArmy\" />
   </ItemGroup>
 
 </Project>
