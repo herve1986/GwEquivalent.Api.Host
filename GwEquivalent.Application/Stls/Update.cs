@@ -63,8 +63,7 @@ public static class Update
                 .DisableAntiforgery()
                 .WithName("GwEquivalent: update stl")
                 .WithSummary("Update a stl by id")
-                .Produces(StatusCodes.Status204NoContent)
-                .Produces(StatusCodes.Status404NotFound);
+                .Produces<Request>();
         }
 
         public async static Task<IResult> Handle(
@@ -75,7 +74,7 @@ public static class Update
             CancellationToken cancellationToken)
         {
             var stl = await dataContext.Set<Stl>()
-                .FirstOrDefaultAsync(x => x.Id == request.StlId, cancellationToken);
+                .FirstOrDefaultAsync(x => x.Id == StlId, cancellationToken);
 
             if (stl is null)
             {
@@ -132,7 +131,14 @@ public static class Update
                 }
             }
 
-            return Results.NoContent();
+            return Results.Ok(new
+            {
+                id = stl.Id,
+                name = stl.Name,
+                stlUrl = stl.StlUrl,
+                description = stl.Description,
+                imagePath = stl.ImagePath
+            });
         }
     }
 }

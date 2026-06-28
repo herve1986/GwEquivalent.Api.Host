@@ -3,6 +3,7 @@ using GwEquivalent.Domain.Entities.Quotes;
 using GwEquivalent.Domain.Entities.Universes;
 using GwEquivalent.Domain.Entities.Users;
 using GwEquivalent.Domain.Enums;
+using Microsoft.AspNet.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GwEquivalent.Infrastructure.Persistences;
@@ -159,21 +160,24 @@ public class DbInitializer
         universe3.AddArmy(army6);
 
         // users
+        var passwordHasher = new PasswordHasher();
+
         var user1 = new User
         {
             FirstName = "Troll",
             LastName = "King",
-            Username = "TrollKing",
+            Username = "Troll",
             PasswordHash = "Troll123@"
         };
+        user1.PasswordHash = passwordHasher.HashPassword("Troll123@");
 
         var user2 = new User
         {
             FirstName = "Alpharius",
             LastName = "Omegon",
-            Username = "ALpha Legion",
-            PasswordHash = "Alpharius123@"
+            Username = "Alpharius",
         };
+        user2.PasswordHash = passwordHasher.HashPassword("Alpharius123@");
 
         context.Set<User>().AddRange(user1, user2);
 
