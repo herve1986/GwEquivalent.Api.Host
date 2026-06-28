@@ -27,6 +27,7 @@ public static class Get
         public string Description { get; init; }
         public string Icon { get; init; }
         public EFaction? Faction { get; init; }
+        public int CountArmies { get; init; }
         public UniverseDto Universe { get; init; }
     }
 
@@ -65,6 +66,7 @@ public static class Get
         {
             var query = dataContext.Set<Army>()
                 .Include(a => a.Universe)
+                .Include(a => a.Miniatures)
                 .AsNoTracking();
 
             if (!string.IsNullOrWhiteSpace(request.Search))
@@ -86,6 +88,7 @@ public static class Get
                     Description = a.Description,
                     Icon = a.Icon,
                     Faction = a.Faction,
+                    CountArmies = a.Miniatures.Count(),
                     Universe = new UniverseDto
                     {
                         UniverseId = a.Universe.Id,

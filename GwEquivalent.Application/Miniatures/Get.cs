@@ -25,6 +25,7 @@ public static class Get
         public string Name { get; init; }
         public string Description { get; init; }
         public string Image { get; init; }
+        public int CountStls { get; init; }
         public ArmyDto Army { get; init; }
     }
 
@@ -83,6 +84,7 @@ public static class Get
                     Name = m.Name,
                     Image = m.Image,
                     Description = m.Description,
+                    CountStls = m.Stls.Count(),
                     Army = new ArmyDto
                     {
                         Id = m.Army.Id,
