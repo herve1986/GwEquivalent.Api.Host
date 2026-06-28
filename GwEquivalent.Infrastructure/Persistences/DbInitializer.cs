@@ -38,17 +38,23 @@ public class DbInitializer
         };
         context.Set<Universe>().AddRange(universe1, universe2, universe3);
 
-        // armies and miniatures
+        // armies,miniatures, stls
         var army1 = new Army
         {
             Name = "Death Guard",
             Description = "The Death Guard are a Chaos Space Marine Legion dedicated to Nurgle, the Plague God",
             Faction = EFaction.Chaos,
         };
-        army1.AddMiniature(
+        var plagueMarines = army1.AddMiniature(
             name: "Plague Marine",
             description: "Un mec qui sens pas bon",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        plagueMarines.AddStl(
+            name: "Plague Marine",
+            description: "Un mec qui sens pas bon",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl : "https://www.warhammer.com/fr-FR/home"
         );
 
         var army2 = new Army
@@ -57,10 +63,16 @@ public class DbInitializer
             Description = "The Adeptus Custodes are the elite warriors of the Imperium",
             Faction = EFaction.Imperium,
         };
-        army2.AddMiniature(
+        var custodianGuard =army2.AddMiniature(
             name: "Custodian Guard",
             description: "Un mec en or",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        custodianGuard.AddStl(
+            name: "Custodian Guard",
+            description: "Un mec en or",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         var armyXenos = new Army
@@ -69,10 +81,16 @@ public class DbInitializer
             Description = "Robot qui rez",
             Faction = EFaction.Xenos,
         };
-        armyXenos.AddMiniature(
+        var guerrierNecron =armyXenos.AddMiniature(
             name: "Guerrier Necron",
             description: "Un mec en métal",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        guerrierNecron.AddStl(
+            name: "Guerrier Nécron",
+            description: "Robot qui rez",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         universe1.AddArmy(army1);
@@ -85,10 +103,16 @@ public class DbInitializer
             Description = "The Stormcast Eternals are the immortal warriors of Sigmar, reforged from the souls of heroes",
             Faction = EFaction.Ordre,
         };
-        army3.AddMiniature(
+        var liberator = army3.AddMiniature(
             name: "Liberator",
             description: "Un mec en or",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        liberator.AddStl(
+            name: "Liberator",
+            description: "Un mec en or",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         var army4 = new Army
@@ -97,10 +121,16 @@ public class DbInitializer
             Description = "The Blades of Khorne are a Chaos faction dedicated to the Blood God, Khorne",
             Faction = EFaction.Chaos,
         };
-        army4.AddMiniature(
+        var bloodWarrior = army4.AddMiniature(
             name: "Blood Warrior",
             description: "Un mec en rouge",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        bloodWarrior.AddStl(
+            name: "Blood Warriors",
+            description: "Un mec en rouge",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         var armyDeath = new Army
@@ -109,10 +139,16 @@ public class DbInitializer
             Description = "Ghost",
             Faction = EFaction.Mort,
         };
-        armyDeath.AddMiniature(
+        var ladyOlynder = armyDeath.AddMiniature(
             name: "Lady Olynder",
-            description: "La boss des ghost",
-            image: null
+            description: "La boss des ghosts",
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        ladyOlynder.AddStl(
+            name: "Lady Olynder",
+            description: "La boss des ghosts",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         var armyDestruction = new Army
@@ -121,10 +157,16 @@ public class DbInitializer
             Description = "All is green",
             Faction = EFaction.Destruction,
         };
-        armyDeath.AddMiniature(
+        var mawcrosha = armyDeath.AddMiniature(
             name: "Mawcrosha",
             description: "Des muscles vert",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        mawcrosha.AddStl(
+            name: "Mawcrosha",
+            description: "Des muscles vert",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         universe2.AddArmy(army3);
@@ -139,10 +181,16 @@ public class DbInitializer
             Description = "La chair est faible",
             Faction = EFaction.Loyalistes,
         };
-        army5.AddMiniature(
+        var legionaires = army5.AddMiniature(
             name: "Legionaires",
             description: "Un mec avec des bionique",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+        );
+        legionaires.AddStl(
+            name: "Legionaires",
+            description: "Un mec avec des bionique",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
         var army6 = new Army
@@ -151,11 +199,18 @@ public class DbInitializer
             Description = "The Emperor's Children are a Chaos Space Marine Legion that follows the Primarch Fulgrim",
             Faction = EFaction.Traîtres,
         };
-        army6.AddMiniature(
+        var EcLegionaire = army6.AddMiniature(
             name: "Emperor's Children Legionary",
             description: "Un mec en rose",
-            image: null
+            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
+        EcLegionaire.AddStl(
+            name: "Emperor's Children Legionary",
+            description: "Un mec en rose",
+            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            stlUrl: "https://www.warhammer.com/fr-FR/home"
+        );
+
         universe3.AddArmy(army5);
         universe3.AddArmy(army6);
 
