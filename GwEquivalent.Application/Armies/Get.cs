@@ -80,7 +80,8 @@ public static class Get
             }
 
             var armies = await query
-                .OrderBy(a => a.Name)
+                .OrderBy(a => a.Faction)
+                .ThenBy(a => a.Name)
                 .Select(a => new Result
                 {
                     ArmyId = a.Id,

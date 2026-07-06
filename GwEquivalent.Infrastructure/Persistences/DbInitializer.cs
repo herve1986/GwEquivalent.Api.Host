@@ -157,7 +157,7 @@ public class DbInitializer
             Description = "All is green",
             Faction = EFaction.Destruction,
         };
-        var mawcrosha = armyDeath.AddMiniature(
+        var mawcrosha = armyDestruction.AddMiniature(
             name: "Mawcrosha",
             description: "Des muscles vert",
             image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"

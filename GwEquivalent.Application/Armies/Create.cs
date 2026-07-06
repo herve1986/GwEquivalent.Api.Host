@@ -21,7 +21,7 @@ public static class Create
         [FromForm]
         public string Description { get; init; }
         [FromForm]
-        public IFormFile Icon { get; init; }
+        public IFormFile? Icon { get; init; }
         [FromForm]
         public EFaction Faction { get; init; }
         [FromForm]
@@ -56,18 +56,25 @@ public static class Create
             IWebHostEnvironment env,
             CancellationToken cancellationToken)
         {
-            var uploadFolder = Path.Combine(env.WebRootPath, "uploads", "IconArmy");
+            string? iconPath = null;
 
-            var fileName = await FileStorage.SaveImageAsync(
-                request.Icon,
-                uploadFolder,
-                cancellationToken);
+            if (request.Icon is not null && request.Icon.Length > 0)
+            {
+                var uploadFolder = Path.Combine(env.WebRootPath, "uploads", "IconArmy");
+
+                var fileName = await FileStorage.SaveImageAsync(
+                    request.Icon,
+                    uploadFolder,
+                    cancellationToken);
+
+                iconPath = $"/uploads/IconArmy/{fileName}";
+            }
 
             var army = new Army
             {
                 Name = request.Name,
                 Description = request.Description,
-                Icon = $"/Uploads/IconArmy/{fileName}",
+                Icon = iconPath,
                 Faction = request.Faction,
                 UniverseId = request.UniverseID
             };
