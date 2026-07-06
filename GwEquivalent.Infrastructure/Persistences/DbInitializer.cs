@@ -48,12 +48,12 @@ public class DbInitializer
         var plagueMarines = army1.AddMiniature(
             name: "Plague Marine",
             description: "Un mec qui sens pas bon",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         plagueMarines.AddStl(
             name: "Plague Marine",
             description: "Un mec qui sens pas bon",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl : "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -66,12 +66,12 @@ public class DbInitializer
         var custodianGuard =army2.AddMiniature(
             name: "Custodian Guard",
             description: "Un mec en or",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         custodianGuard.AddStl(
             name: "Custodian Guard",
             description: "Un mec en or",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -84,12 +84,12 @@ public class DbInitializer
         var guerrierNecron =armyXenos.AddMiniature(
             name: "Guerrier Necron",
             description: "Un mec en métal",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         guerrierNecron.AddStl(
             name: "Guerrier Nécron",
             description: "Robot qui rez",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -106,12 +106,12 @@ public class DbInitializer
         var liberator = army3.AddMiniature(
             name: "Liberator",
             description: "Un mec en or",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         liberator.AddStl(
             name: "Liberator",
             description: "Un mec en or",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -124,12 +124,12 @@ public class DbInitializer
         var bloodWarrior = army4.AddMiniature(
             name: "Blood Warrior",
             description: "Un mec en rouge",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         bloodWarrior.AddStl(
             name: "Blood Warriors",
             description: "Un mec en rouge",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -142,12 +142,12 @@ public class DbInitializer
         var ladyOlynder = armyDeath.AddMiniature(
             name: "Lady Olynder",
             description: "La boss des ghosts",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         ladyOlynder.AddStl(
             name: "Lady Olynder",
             description: "La boss des ghosts",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -160,12 +160,12 @@ public class DbInitializer
         var mawcrosha = armyDeath.AddMiniature(
             name: "Mawcrosha",
             description: "Des muscles vert",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         mawcrosha.AddStl(
             name: "Mawcrosha",
             description: "Des muscles vert",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -184,12 +184,12 @@ public class DbInitializer
         var legionaires = army5.AddMiniature(
             name: "Legionaires",
             description: "Un mec avec des bionique",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         legionaires.AddStl(
             name: "Legionaires",
             description: "Un mec avec des bionique",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 
@@ -202,12 +202,12 @@ public class DbInitializer
         var EcLegionaire = army6.AddMiniature(
             name: "Emperor's Children Legionary",
             description: "Un mec en rose",
-            image: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
+            image: "/Uploads/ImagesDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp"
         );
         EcLegionaire.AddStl(
             name: "Emperor's Children Legionary",
             description: "Un mec en rose",
-            imagePath: "/Uploads/ImageDev/d79f7c16-f6cb-4140-a735-6e6256693a80.webp",
+            imagePath: "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg",
             stlUrl: "https://www.warhammer.com/fr-FR/home"
         );
 

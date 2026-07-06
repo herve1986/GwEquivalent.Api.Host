@@ -30,7 +30,7 @@
   <ItemGroup>
     <Folder Include="wwwroot\Uploads\Images\" />
     <Folder Include="wwwroot\Uploads\IconArmy\" />
-    <Folder Include="wwwroot\Uploads\ImageDev\" />
+    <Folder Include="wwwroot\Uploads\ImagesDev\" />
   </ItemGroup>
 
 </Project>
