@@ -20,7 +20,7 @@ public static class StartUp
         services.AddControllers();
         services.AddDbContext<IDataContext, Context>(options =>
         {
-            options.UseSqlServer(configuration.GetConnectionString(/*"LocalWindowsConnection" */"DefaultConnection"))
+            options.UseSqlServer(configuration.GetConnectionString(/*"LocalWindowsConnection"*/ "DefaultConnection"))
                 .EnableSensitiveDataLogging(true);
         });
 
