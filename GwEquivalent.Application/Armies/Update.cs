@@ -68,7 +68,7 @@ public static class Update
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return Results.NoContent();
+            return Results.Ok();
         }
     }
 }
