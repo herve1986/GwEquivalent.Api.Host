@@ -3,7 +3,6 @@ using GwEquivalent.Application.Commons.Extensions;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Miniatures;
-using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;

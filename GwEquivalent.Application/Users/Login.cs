@@ -20,14 +20,16 @@ public class Login
 {
     public record Request
     {
-        public string UserName { get; set; }
-        public string Password { get; set; }
+        public string UserName { get; init; }
+        public string Password { get; init; }
     }
 
     public record RequestToken
     {
-        public string UserName { get; set; }
-        public string Token { get; set; }
+        public Guid UserId { get; init; }
+        public string UserName { get; init; }
+        public string Token { get; init; }
+        public string? Avatar { get; init; }
     }
 
     public class Handler : IEndpoint
@@ -84,8 +86,10 @@ public class Login
 
             return Results.Ok(new RequestToken
             {
+                UserId = user.Id,
                 UserName = user.Username,
-                Token = token
+                Token = token,
+                Avatar = user.Avatar
             });
         }
 

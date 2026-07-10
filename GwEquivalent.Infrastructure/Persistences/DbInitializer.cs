@@ -221,8 +221,9 @@ public class DbInitializer
         {
             FirstName = "Troll",
             LastName = "King",
-            Username = "Troll",
-            PasswordHash = "Troll123@"
+            Username = "TrollKing",
+            PasswordHash = "Troll123@",
+            Avatar = "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg"
         };
         user1.PasswordHash = passwordHasher.HashPassword("Troll123@");
 
@@ -230,7 +231,8 @@ public class DbInitializer
         {
             FirstName = "Alpharius",
             LastName = "Omegon",
-            Username = "Alpharius",
+            Username = "AlphariusOmegon",
+            Avatar = "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg"
         };
         user2.PasswordHash = passwordHasher.HashPassword("Alpharius123@");
 

@@ -2,14 +2,11 @@
 using GwEquivalent.Application.Commons.Extensions;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
-using GwEquivalent.Domain.Entities.Armies;
 using GwEquivalent.Domain.Entities.Users;
-using GwEquivalent.Domain.Enums;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 
 namespace GwEquivalent.Application.Users;
@@ -18,10 +15,11 @@ public class Create
 {
     public record Request
     {
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string Username { get; set; }
-        public string Password { get; set; }
+        public string FirstName { get; init; }
+        public string LastName { get; init; }
+        public string Username { get; init; }
+        public string Password { get; init; }
+        public IFormFile Avatar { get; init; }
     }
 
     public sealed class Validator : AbstractValidator<Request>
@@ -59,13 +57,22 @@ public class Create
         public async static Task<IResult> Handle(
             Request request,
             IDataContext context,
+            IWebHostEnvironment env,
             CancellationToken cancellationToken)
         {
+            var uploadFolder = Path.Combine(env.WebRootPath, "uploads", "Avatars");
+
+            var fileName = await FileStorage.SaveImageAsync(
+                request.Avatar,
+                uploadFolder,
+                cancellationToken);
+
             var user = new User
             {
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 Username = request.Username,
+                Avatar = $"/Uploads/Avatars/{fileName}",
             };
 
             var hasher = new PasswordHasher<User>();

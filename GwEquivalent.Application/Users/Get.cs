@@ -15,9 +15,9 @@ public static class Get
     {
         public Guid Id { get; init; }
         public string FirstName { get; init; }
-
         public string LastName { get; init; }
-
+        public string Username { get; init; }
+        public string Avatar { get; init; }
     }
 
     public sealed class validator : AbstractValidator<Result>
@@ -54,6 +54,8 @@ public static class Get
                     Id = m.Id,
                     FirstName = m.FirstName,
                     LastName = m.LastName,
+                    Username = m.Username,
+                    Avatar = m.Avatar
                 })
                 .ToListAsync(cancelationToken);
 
