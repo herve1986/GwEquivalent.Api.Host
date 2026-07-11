@@ -65,12 +65,7 @@ public static class Delete
                     env.WebRootPath,
                     relativePath
                 );
-
-                Console.WriteLine($"ImagePath DB : {stl.ImagePath}");
-                Console.WriteLine($"WebRootPath : {env.WebRootPath}");
-                Console.WriteLine($"PhysicalPath : {physicalPath}");
-                Console.WriteLine($"File exists : {File.Exists(physicalPath)}");
-
+               
                 if (File.Exists(physicalPath))
                 {
                     File.Delete(physicalPath);
