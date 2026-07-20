@@ -47,7 +47,11 @@ public static class Delete
             // 1. Supprimer l'image de la miniature
             if (!string.IsNullOrWhiteSpace(miniature.Image))
             {
-                var miniatureImagePath = Path.Combine(env.WebRootPath, miniature.Image);
+                var relativePath = miniature.Image
+                    .Replace("\\", "/")
+                    .TrimStart('/');
+
+                var miniatureImagePath = Path.Combine(env.WebRootPath, relativePath);
 
                 if (File.Exists(miniatureImagePath))
                 {
@@ -60,7 +64,11 @@ public static class Delete
             {
                 if (!string.IsNullOrWhiteSpace(pic.ImagePath))
                 {
-                    var equivalentPath = Path.Combine(env.WebRootPath, pic.ImagePath);
+                    var relativePath = pic.ImagePath
+                        .Replace("\\", "/")
+                        .TrimStart('/');
+
+                    var equivalentPath = Path.Combine(env.WebRootPath, relativePath);
 
                     if (File.Exists(equivalentPath))
                     {

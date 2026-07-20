@@ -1,6 +1,4 @@
-﻿
-
-using GwEquivalent.Domain.Entities.Miniatures;
+﻿using GwEquivalent.Domain.Entities.Miniatures;
 using Microsoft.EntityFrameworkCore;
 
 namespace GwEquivalent.Infrastructure.Persistences.Configurations;

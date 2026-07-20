@@ -16,7 +16,9 @@ public static class Update
     public record Result
     {
         public string Name { get; init; }
-
+        public string Description { get; init; }
+        public EFaction Faction { get; init; }
+        public  Guid UniverseId { get; init; }
     }
 
     public sealed class Validator : AbstractValidator<Result>
@@ -26,6 +28,7 @@ public static class Update
             RuleFor(x => x.Name)
                 .NotEmpty()
                 .WithMessage("Army name is required.");
+
         }
     }
 
@@ -57,12 +60,15 @@ public static class Update
             }
 
             army.Name = result.Name;
+            army.Description = result.Description;
+            army.Faction = result.Faction;
+            army.UniverseId = result.UniverseId;
 
             context.Set<Army>().Update(army);
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return Results.NoContent();
+            return Results.Ok();
         }
     }
 }

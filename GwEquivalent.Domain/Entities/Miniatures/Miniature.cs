@@ -11,5 +11,20 @@ public class Miniature
     public string? Description { get; set; }
     public Army Army { get; set; }
     public Guid ArmyId { get; set; }
-    public ICollection<Stl> Stls { get; set; }
+    public ICollection<Stl> Stls { get; set; } = new List<Stl>();
+
+    public Stl AddStl(string name, string description, string imagePath, string stlUrl)
+    {
+        var stl = new Stl
+        {
+            Name = name,
+            Description = description,
+            ImagePath = imagePath,
+            StlUrl = stlUrl
+        };
+
+        Stls.Add(stl);
+
+        return stl;
+    }
 }

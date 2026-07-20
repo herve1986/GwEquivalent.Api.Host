@@ -1,9 +1,6 @@
 ﻿using GwEquivalent.Domain.Entities.Universes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace GwEquivalent.Infrastructure.Persistences.Configurations;
 

@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
+using GwEquivalent.Domain.Entities.Armies;
 using GwEquivalent.Domain.Entities.Miniatures;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -30,7 +31,13 @@ public static class GetById
     {
         public Guid Id { get; init; }
         public string Name { get; init; }
+        public UniverseDto Universe { get; init; }
 
+    }
+
+    public record UniverseDto
+    {
+        public Guid UniverseId { get; init; }
     }
 
     public sealed class validator : AbstractValidator<Request>
@@ -70,6 +77,10 @@ public static class GetById
                     {
                         Id = m.Army.Id,
                         Name = m.Army.Name,
+                        Universe = new UniverseDto
+                        {
+                           UniverseId = m.Army.UniverseId
+                        }
                     }
                 })
                 .SingleOrDefaultAsync(cancelationToken);

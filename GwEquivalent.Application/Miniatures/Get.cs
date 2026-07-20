@@ -14,6 +14,8 @@ public static class Get
 {
     public record Request
     {
+        [FromQuery]
+        public string? Search { get; init; }
         [FromRoute]
         public Guid ArmyId { get; init; }
     }
@@ -23,6 +25,7 @@ public static class Get
         public string Name { get; init; }
         public string Description { get; init; }
         public string Image { get; init; }
+        public int CountStls { get; init; }
         public ArmyDto Army { get; init; }
     }
 
@@ -49,8 +52,8 @@ public static class Get
             return routeBuilder
                 .MapGroup()
                 .MapGet("/{ArmyId}", Handle)
-                .WithName("GwEquivalent: get all miniatures")
-                .WithSummary("Get all miniatures")
+                .WithName("GwEquivalent: get all miniatures for an army")
+                .WithSummary("Get all miniatures for an army")
                 .Produces<IEnumerable<Result>>();
         }
         public async static Task<IResult> Handle(
@@ -58,8 +61,22 @@ public static class Get
             IDataContext dataContext,
             CancellationToken cancelationToken)
         {
-            var miniatures = await dataContext.Set<Miniature>()
-                .Where (m => m.Army.Id == request.ArmyId)
+
+            var query = dataContext.Set<Miniature>()
+                .Where(m => m.Army.Id == request.ArmyId)
+                .AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(request.Search))
+            {
+                var search = request.Search.Trim();
+
+                query = query.Where(x =>
+                    EF.Functions.Like(
+                        EF.Functions.Collate(x.Name, "Latin1_General_CI_AI"),
+                        $"%{search}%"));
+            }
+
+            var miniatures = await query
                 .OrderBy(m => m.Name)
                 .Select(m => new Result
                 {
@@ -67,6 +84,7 @@ public static class Get
                     Name = m.Name,
                     Image = m.Image,
                     Description = m.Description,
+                    CountStls = m.Stls.Count(),
                     Army = new ArmyDto
                     {
                         Id = m.Army.Id,

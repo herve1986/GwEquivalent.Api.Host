@@ -1,4 +1,5 @@
 ﻿using GwEquivalent.Domain.Entities.Miniatures;
+using GwEquivalent.Domain.Entities.Quotes;
 using GwEquivalent.Domain.Entities.Universes;
 using GwEquivalent.Domain.Enums;
 
