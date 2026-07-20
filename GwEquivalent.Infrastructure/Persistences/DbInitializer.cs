@@ -12,8 +12,14 @@ public class DbInitializer
 {
     public static void Initialize(DbContext context)
     {
-        context.Database.EnsureDeleted();
-        context.Database.EnsureCreated();
+        //context.Database.EnsureDeleted();
+        //context.Database.EnsureCreated();
+        context.Database.Migrate();
+
+        if (context.Set<Universe>().Any())
+        {
+            return;
+        }
 
         //Universe
         var universe1 = new Universe

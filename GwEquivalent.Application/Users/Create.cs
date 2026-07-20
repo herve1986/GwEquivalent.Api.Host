@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 
 namespace GwEquivalent.Application.Users;
@@ -15,10 +16,15 @@ public class Create
 {
     public record Request
     {
+        [FromForm]
         public string FirstName { get; init; }
+        [FromForm]
         public string LastName { get; init; }
+        [FromForm]
         public string Username { get; init; }
+        [FromForm]
         public string Password { get; init; }
+        [FromForm]
         public IFormFile Avatar { get; init; }
     }
 
@@ -49,13 +55,14 @@ public class Create
             return routeBuilder
                 .MapGroup()
                 .MapPost("/", Handle)
+                .DisableAntiforgery()
                 .WithName("GwEquivalent: create a user")
                 .WithSummary("Create a user")
                 .Produces<Request>();
         }
 
         public async static Task<IResult> Handle(
-            Request request,
+            [FromForm] Request request,
             IDataContext context,
             IWebHostEnvironment env,
             CancellationToken cancellationToken)

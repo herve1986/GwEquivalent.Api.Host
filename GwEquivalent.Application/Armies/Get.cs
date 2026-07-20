@@ -74,9 +74,7 @@ public static class Get
                 var search = request.Search.Trim();
 
                 query = query.Where(x =>
-                    EF.Functions.Like(
-                        EF.Functions.Collate(x.Name, "Latin1_General_CI_AI"),
-                        $"%{search}%"));
+                EF.Functions.Like(x.Name, $"%{search}%"));
             }
 
             var armies = await query
