@@ -235,8 +235,8 @@ public class DbInitializer
 
         var user2 = new User
         {
-            FirstName = "Alpharius",
-            LastName = "Omegon",
+            FirstName = "AlphaLegion",
+            LastName = "AlphaLegion",
             Username = "AlphariusOmegon",
             Avatar = "/Uploads/ImagesDev/c5e08f32-663c-4f16-8e04-cf9fdd99ebc6.jpg"
         };

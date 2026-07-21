@@ -28,10 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\Uploads\Images\" />
-    <Folder Include="wwwroot\Uploads\IconArmy\" />
     <Folder Include="wwwroot\Uploads\ImagesDev\" />
-    <Folder Include="wwwroot\Uploads\Avatars\" />
   </ItemGroup>
 
 </Project>
