@@ -1,15 +1,12 @@
 ﻿using FluentValidation;
-using GwEquivalent.Application.Commons.Extensions;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Users;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
-
 
 namespace GwEquivalent.Application.Users;
 
@@ -25,22 +22,49 @@ internal class Update
     {
         [FromForm]
         public string? Username { get; init; }
+
         [FromForm]
         public IFormFile? Avatar { get; init; }
     }
 
-    public sealed class validator : AbstractValidator<DataRequest>
+    public sealed class Validator : AbstractValidator<DataRequest>
     {
-        public validator()
+        private static readonly string[] AllowedContentTypes =
+        [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        public Validator()
         {
             RuleFor(x => x.Username)
-                .MaximumLength(50);
+                .MaximumLength(50)
+                .When(x => x.Username is not null);
+
+            RuleFor(x => x.Avatar)
+                .Must(avatar => avatar is null || avatar.Length > 0)
+                .WithMessage("L'avatar est vide.");
+
+            RuleFor(x => x.Avatar)
+                .Must(avatar =>
+                    avatar is null ||
+                    avatar.Length <= 5 * 1024 * 1024)
+                .WithMessage("L'avatar ne peut pas dépasser 5 Mo.");
+
+            RuleFor(x => x.Avatar)
+                .Must(avatar =>
+                    avatar is null ||
+                    AllowedContentTypes.Contains(avatar.ContentType))
+                .WithMessage(
+                    "Seuls les formats JPG, PNG et WebP sont autorisés.");
         }
     }
 
     public class Handler : IEndpoint<Request>
     {
-        public IEndpointConventionBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+        public IEndpointConventionBuilder MapEndpoint(
+            IEndpointRouteBuilder routeBuilder)
         {
             return routeBuilder
                 .MapGroup()
@@ -48,69 +72,94 @@ internal class Update
                 .DisableAntiforgery()
                 .WithName("GwEquivalent: update user")
                 .WithSummary("Update a user by id")
-                .Produces<Request>();
+                .Accepts<DataRequest>("multipart/form-data")
+                .Produces(StatusCodes.Status200OK)
+                .Produces(StatusCodes.Status404NotFound)
+                .Produces(StatusCodes.Status409Conflict);
         }
 
-        public async static Task<IResult> Handle(
+        public static async Task<IResult> Handle(
             [AsParameters] Request request,
             [FromForm] DataRequest dataRequest,
             IDataContext dataContext,
-            IWebHostEnvironment env,
+            IImageStorageService imageStorage,
             CancellationToken cancellationToken)
         {
             var user = await dataContext.Set<User>()
-                .FirstOrDefaultAsync(m => m.Id == request.UserId, cancellationToken);
+                .FirstOrDefaultAsync(
+                    x => x.Id == request.UserId,
+                    cancellationToken);
 
             if (user is null)
             {
-                return Results.NotFound($"Aucune fig trouvée pour l'ID {request.UserId}");
+                return Results.NotFound(
+                    $"Aucun utilisateur trouvé pour l'ID {request.UserId}");
             }
 
-            string? oldImagePathToDelete = null;
-
-            if (dataRequest.Avatar is not null)
-            {
-                var uploadFolder = Path.Combine(
-                    env.WebRootPath,
-                    "uploads",
-                    "Avatars");
-
-                oldImagePathToDelete = user.Avatar;
-
-                var fileName = await FileStorage.SaveImageAsync(
-                    dataRequest.Avatar,
-                    uploadFolder,
-                    cancellationToken);
-
-                user.Avatar = $"/Uploads/Avatars/{fileName}";
-            }
+            string? oldAvatarUrl = null;
+            string? newAvatarUrl = null;
 
             if (!string.IsNullOrWhiteSpace(dataRequest.Username))
             {
-                user.Username = dataRequest.Username;
+                var username = dataRequest.Username.Trim();
+
+                var usernameAlreadyExists = await dataContext.Set<User>()
+                    .AnyAsync(
+                        x => x.Id != request.UserId &&
+                             x.Username == username,
+                        cancellationToken);
+
+                if (usernameAlreadyExists)
+                {
+                    return Results.Conflict(new
+                    {
+                        message = "Ce nom d'utilisateur est déjà utilisé."
+                    });
+                }
+
+                user.Username = username;
             }
 
-            await dataContext.SaveChangesAsync(cancellationToken);
-
-            if (!string.IsNullOrWhiteSpace(oldImagePathToDelete))
+            if (dataRequest.Avatar is not null)
             {
-                var oldFilePath = Path.Combine(
-                    env.WebRootPath,
-                    "uploads",
-                    "Avatars",
-                    Path.GetFileName(oldImagePathToDelete));
+                oldAvatarUrl = user.Avatar;
 
-                if (File.Exists(oldFilePath))
+                newAvatarUrl = await imageStorage.SaveImageAsync(
+                    dataRequest.Avatar,
+                    $"users/{user.Id}/avatars",
+                    cancellationToken);
+
+                user.Avatar = newAvatarUrl;
+            }
+
+            try
+            {
+                await dataContext.SaveChangesAsync(cancellationToken);
+            }
+            catch
+            {
+                if (!string.IsNullOrWhiteSpace(newAvatarUrl))
                 {
-                    File.Delete(oldFilePath);
+                    await imageStorage.DeleteImageAsync(
+                        newAvatarUrl,
+                        cancellationToken);
                 }
+
+                throw;
+            }
+
+            if (!string.IsNullOrWhiteSpace(oldAvatarUrl))
+            {
+                await imageStorage.DeleteImageAsync(
+                    oldAvatarUrl,
+                    cancellationToken);
             }
 
             return Results.Ok(new
             {
-                UserId = user.Id,
-                UserName = user.Username,
-                Avatar = user.Avatar
+                userId = user.Id,
+                username = user.Username,
+                avatar = user.Avatar
             });
         }
     }

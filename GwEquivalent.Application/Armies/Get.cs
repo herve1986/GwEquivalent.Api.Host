@@ -25,7 +25,6 @@ public static class Get
         public Guid ArmyId { get; init; }
         public string Name { get; init; }
         public string Description { get; init; }
-        public string Icon { get; init; }
         public EFaction? Faction { get; init; }
         public int CountArmies { get; init; }
         public UniverseDto Universe { get; init; }
@@ -85,7 +84,6 @@ public static class Get
                     ArmyId = a.Id,
                     Name = a.Name,
                     Description = a.Description,
-                    Icon = a.Icon,
                     Faction = a.Faction,
                     CountArmies = a.Miniatures.Count(),
                     Universe = new UniverseDto

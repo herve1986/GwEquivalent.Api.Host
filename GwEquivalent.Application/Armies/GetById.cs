@@ -25,7 +25,6 @@ public class GetById
         public Guid ArmyId { get; init; }
         public string Name { get; init; }
         public string Description { get; init; }
-        public string Icon { get; init; }
         public EFaction? Faction { get; init; }
         public UniverseDto Universe { get; init; }
     }
@@ -71,7 +70,6 @@ public class GetById
                     ArmyId = a.Id,
                     Name = a.Name,
                     Description = a.Description,
-                    Icon = a.Icon,
                     Faction = a.Faction,
                     Universe = new UniverseDto
                     {

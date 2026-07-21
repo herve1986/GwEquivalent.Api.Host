@@ -3,7 +3,6 @@ using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
@@ -30,53 +29,49 @@ public static class Delete
 
     public class Handler : IEndpoint<Request>
     {
-        public IEndpointConventionBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+        public IEndpointConventionBuilder MapEndpoint(
+            IEndpointRouteBuilder routeBuilder)
         {
             return routeBuilder
                 .MapGroup()
                 .MapDelete("/{StlId}", Handle)
                 .WithName("GwEquivalent:DeleteStl")
                 .WithSummary("Delete STL and its linked image")
-                .Produces(StatusCodes.Status200OK)
+                .Produces(StatusCodes.Status204NoContent)
                 .Produces(StatusCodes.Status404NotFound);
         }
 
         public static async Task<IResult> Handle(
             [AsParameters] Request request,
             IDataContext context,
-            IWebHostEnvironment env,
+            IImageStorageService imageStorage,
             CancellationToken cancellationToken)
         {
             var stl = await context.Set<Stl>()
-                .SingleOrDefaultAsync(x => x.Id == request.StlId, cancellationToken);
+                .SingleOrDefaultAsync(
+                    x => x.Id == request.StlId,
+                    cancellationToken);
 
             if (stl is null)
             {
-                return Results.NotFound();
+                return Results.NotFound(
+                    $"Aucun STL trouvé pour l'ID {request.StlId}");
             }
 
-            if (!string.IsNullOrWhiteSpace(stl.ImagePath))
-            {
-                var relativePath = stl.ImagePath
-                    .Replace("\\", "/")
-                    .TrimStart('/');
-
-                var physicalPath = Path.Combine(
-                    env.WebRootPath,
-                    relativePath
-                );
-               
-                if (File.Exists(physicalPath))
-                {
-                    File.Delete(physicalPath);
-                }
-            }
+            var imageUrl = stl.ImagePath;
 
             context.Set<Stl>().Remove(stl);
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return Results.Ok();
+            if (!string.IsNullOrWhiteSpace(imageUrl))
+            {
+                await imageStorage.DeleteImageAsync(
+                    imageUrl,
+                    cancellationToken);
+            }
+
+            return Results.NoContent();
         }
     }
 }

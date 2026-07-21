@@ -10,7 +10,6 @@ public class Army
     public Guid Id { get; set; }
     public string Name { get; set; }
     public string? Description { get; set; }
-    public string? Icon { get; set; }
     public EFaction? Faction { get; set; }
     public Guid UniverseId { get; set; }
     public Universe Universe { get; set; }

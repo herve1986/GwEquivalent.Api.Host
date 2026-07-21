@@ -1,10 +1,8 @@
 ﻿using FluentValidation;
-using GwEquivalent.Application.Commons.Extensions;
 using GwEquivalent.Application.Commons.Interfaces;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
@@ -34,6 +32,13 @@ public static class Update
 
     public sealed class Validator : AbstractValidator<Request>
     {
+        private static readonly string[] AllowedContentTypes =
+        [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
         public Validator()
         {
             RuleFor(x => x.StlId)
@@ -49,13 +54,31 @@ public static class Update
 
             RuleFor(x => x.Description)
                 .MaximumLength(4000)
-                .When(x => !string.IsNullOrWhiteSpace(x.Description));
+                .When(x => x.Description is not null);
+
+            RuleFor(x => x.Image)
+                .Must(image => image is null || image.Length > 0)
+                .WithMessage("L'image est vide.");
+
+            RuleFor(x => x.Image)
+                .Must(image =>
+                    image is null ||
+                    image.Length <= 5 * 1024 * 1024)
+                .WithMessage("L'image ne peut pas dépasser 5 Mo.");
+
+            RuleFor(x => x.Image)
+                .Must(image =>
+                    image is null ||
+                    AllowedContentTypes.Contains(image.ContentType))
+                .WithMessage(
+                    "Seuls les formats JPG, PNG et WebP sont autorisés.");
         }
     }
 
     public class Handler : IEndpoint<Request>
     {
-        public IEndpointConventionBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+        public IEndpointConventionBuilder MapEndpoint(
+            IEndpointRouteBuilder routeBuilder)
         {
             return routeBuilder
                 .MapGroup()
@@ -63,72 +86,82 @@ public static class Update
                 .DisableAntiforgery()
                 .WithName("GwEquivalent: update stl")
                 .WithSummary("Update a stl by id")
-                .Produces<Request>();
+                .Accepts<Request>("multipart/form-data")
+                .Produces(StatusCodes.Status200OK)
+                .Produces(StatusCodes.Status404NotFound);
         }
 
-        public async static Task<IResult> Handle(
+        public static async Task<IResult> Handle(
             [FromForm] Request request,
-            [FromRoute] Guid StlId,
             IDataContext dataContext,
-            IWebHostEnvironment env,
+            IImageStorageService imageStorage,
             CancellationToken cancellationToken)
         {
             var stl = await dataContext.Set<Stl>()
-                .FirstOrDefaultAsync(x => x.Id == StlId, cancellationToken);
+                .FirstOrDefaultAsync(
+                    x => x.Id == request.StlId,
+                    cancellationToken);
 
             if (stl is null)
             {
-                return Results.NotFound();
+                return Results.NotFound(
+                    $"Aucun STL trouvé pour l'ID {request.StlId}");
             }
+
+            string? oldImageUrl = null;
+            string? newImageUrl = null;
 
             if (!string.IsNullOrWhiteSpace(request.Name))
             {
-                stl.Name = request.Name;
+                stl.Name = request.Name.Trim();
             }
 
             if (!string.IsNullOrWhiteSpace(request.StlUrl))
             {
-                stl.StlUrl = request.StlUrl;
+                stl.StlUrl = request.StlUrl.Trim();
             }
 
-            if (!string.IsNullOrWhiteSpace(request.Description))
+            if (request.Description is not null)
             {
-                stl.Description = request.Description;
+                stl.Description =
+                    string.IsNullOrWhiteSpace(request.Description)
+                        ? null
+                        : request.Description.Trim();
             }
-
-            string? oldImagePathToDelete = null;
 
             if (request.Image is not null)
             {
-                var uploadFolder = Path.Combine(
-                    env.WebRootPath,
-                    "uploads",
-                    "Images");
+                oldImageUrl = stl.ImagePath;
 
-                oldImagePathToDelete = stl.ImagePath;
-
-                var fileName = await FileStorage.SaveImageAsync(
+                newImageUrl = await imageStorage.SaveImageAsync(
                     request.Image,
-                    uploadFolder,
+                    $"stls/{stl.MiniatureId}",
                     cancellationToken);
 
-                stl.ImagePath = $"/Uploads/Images/{fileName}";
+                stl.ImagePath = newImageUrl;
             }
 
-            await dataContext.SaveChangesAsync(cancellationToken);
-
-            if (!string.IsNullOrWhiteSpace(oldImagePathToDelete))
+            try
             {
-                var oldFilePath = Path.Combine(
-                    env.WebRootPath,
-                    "uploads",
-                    "Images",
-                    Path.GetFileName(oldImagePathToDelete));
-
-                if (File.Exists(oldFilePath))
+                await dataContext.SaveChangesAsync(cancellationToken);
+            }
+            catch
+            {
+                if (!string.IsNullOrWhiteSpace(newImageUrl))
                 {
-                    File.Delete(oldFilePath);
+                    await imageStorage.DeleteImageAsync(
+                        newImageUrl,
+                        cancellationToken);
                 }
+
+                throw;
+            }
+
+            if (!string.IsNullOrWhiteSpace(oldImageUrl))
+            {
+                await imageStorage.DeleteImageAsync(
+                    oldImageUrl,
+                    cancellationToken);
             }
 
             return Results.Ok(new
