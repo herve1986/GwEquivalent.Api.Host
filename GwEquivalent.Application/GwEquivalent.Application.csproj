@@ -21,6 +21,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\GwEquivalent.Domain\GwEquivalent.Domain.csproj" />
+	  <ProjectReference Include="..\GwEquivalent.Infrastructure\GwEquivalent.Infrastructure.csproj" />
 	</ItemGroup>
 
 </Project>

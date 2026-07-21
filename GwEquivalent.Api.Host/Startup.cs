@@ -2,6 +2,7 @@
 using GwEquivalent.Application.Armies;
 using GwEquivalent.Application.Commons.Filters;
 using GwEquivalent.Application.Commons.Interfaces;
+using GwEquivalent.Application.Commons.Services;
 using GwEquivalent.Domain.Commons;
 using GwEquivalent.Infrastructure.Persistences;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +52,26 @@ public static class StartUp
             if (File.Exists(pathXmlDoc)) x.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, pathXmlDoc));
         });
         services.AddApplication();
+        services.AddSingleton(provider =>
+        {
+            var url = configuration["Supabase:Url"]
+                ?? throw new InvalidOperationException(
+                    "Supabase:Url n'est pas configuré.");
+
+            var serviceRoleKey =
+                configuration["Supabase:ServiceRoleKey"]
+                ?? throw new InvalidOperationException(
+                    "Supabase:ServiceRoleKey n'est pas configuré.");
+
+            var options = new Supabase.SupabaseOptions
+            {
+                AutoConnectRealtime = false,
+                AutoRefreshToken = false
+            };
+
+            return new Supabase.Client(url, serviceRoleKey, options);
+        });
+        services.AddScoped<IImageStorageService, SupabaseImageStorageService>();
 
         return services;
     }

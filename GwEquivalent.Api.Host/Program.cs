@@ -7,6 +7,9 @@ builder.Services.ConfigureServices(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
 
+var supabase = app.Services.GetRequiredService<Supabase.Client>();
+await supabase.InitializeAsync();
+
 app.Services.ResetDatabase();
 
 if (app.Environment.IsDevelopment())

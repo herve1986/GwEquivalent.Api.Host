@@ -3,7 +3,6 @@ using GwEquivalent.Domain.Commons;
 using GwEquivalent.Domain.Entities.Miniatures;
 using GwEquivalent.Domain.Entities.Stls;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
@@ -16,12 +15,13 @@ public static class Delete
     public record Request
     {
         [FromRoute]
-        public Guid miniatureId { get; init; }
+        public Guid MiniatureId { get; init; }
     }
 
     public class Handler : IEndpoint<Request>
     {
-        public IEndpointConventionBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+        public IEndpointConventionBuilder MapEndpoint(
+            IEndpointRouteBuilder routeBuilder)
         {
             return routeBuilder
                 .MapGroup()
@@ -29,51 +29,39 @@ public static class Delete
                 .WithName("GwEquivalent: delete miniature")
                 .WithSummary("Delete a miniature by id");
         }
-        public async static Task<IResult> Handle(
+
+        public static async Task<IResult> Handle(
             [AsParameters] Request request,
             IDataContext context,
-            IWebHostEnvironment env,
+            IImageStorageService imageStorage,
             CancellationToken cancellationToken)
         {
             var miniature = await context.Set<Miniature>()
-               .Include(m => m.Stls)
-               .FirstOrDefaultAsync(m => m.Id == request.miniatureId, cancellationToken);
+                .Include(m => m.Stls)
+                .FirstOrDefaultAsync(
+                    m => m.Id == request.MiniatureId,
+                    cancellationToken);
 
             if (miniature is null)
             {
-                return Results.NotFound($"Aucune miniature trouvée pour l'ID {request.miniatureId}");
+                return Results.NotFound(
+                    $"Aucune miniature trouvée pour l'ID {request.MiniatureId}");
             }
 
-            // 1. Supprimer l'image de la miniature
             if (!string.IsNullOrWhiteSpace(miniature.Image))
             {
-                var relativePath = miniature.Image
-                    .Replace("\\", "/")
-                    .TrimStart('/');
-
-                var miniatureImagePath = Path.Combine(env.WebRootPath, relativePath);
-
-                if (File.Exists(miniatureImagePath))
-                {
-                    File.Delete(miniatureImagePath);
-                }
+                await imageStorage.DeleteImageAsync(
+                    miniature.Image,
+                    cancellationToken);
             }
 
-            // 2. Supprime les images stl équivalentes de la minaiture
-            foreach (var pic in miniature.Stls)
+            foreach (var stl in miniature.Stls)
             {
-                if (!string.IsNullOrWhiteSpace(pic.ImagePath))
+                if (!string.IsNullOrWhiteSpace(stl.ImagePath))
                 {
-                    var relativePath = pic.ImagePath
-                        .Replace("\\", "/")
-                        .TrimStart('/');
-
-                    var equivalentPath = Path.Combine(env.WebRootPath, relativePath);
-
-                    if (File.Exists(equivalentPath))
-                    {
-                        File.Delete(equivalentPath);
-                    }
+                    await imageStorage.DeleteImageAsync(
+                        stl.ImagePath,
+                        cancellationToken);
                 }
             }
 
