@@ -66,7 +66,8 @@ public class Login
 
             if (user == null)
             {
-                return Results.BadRequest("Invalid credentials");
+                //return Results.BadRequest("Invalid credentials");
+                return Results.StatusCode(StatusCodes.Status418ImATeapot);
             }
 
             var hasher = new PasswordHasher<User>();
