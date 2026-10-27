@@ -43,7 +43,7 @@ public class Login
                 .WithName("GwEquivalent : Login")
                 .WithSummary("Authenticate user and get JWT token")
                 .Produces<RequestToken>(StatusCodes.Status200OK)
-                .Produces(StatusCodes.Status400BadRequest);
+                .Produces(StatusCodes.Status418ImATeapot);
         }
 
         public async Task<IResult> Handle(
