@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/SolutionElement/">
+    <File Path=".gitignore" />
+  </Folder>
   <Folder Name="/Src/">
     <Project Path="GwEquivalent.Api.Host/GwEquivalent.Api.Host.csproj" />
     <Project Path="GwEquivalent.Application/GwEquivalent.Application.csproj" Id="1e1beaca-e173-43c7-b219-2ed8aec09a1b" />
