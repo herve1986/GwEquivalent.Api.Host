@@ -35,6 +35,7 @@ app.UseCors(cors =>
     cors.WithOrigins(corsUrls.ToArray());
 });
 
+app.UseAuthentication();   
 app.UseAuthorization();
 
 app.UseSwagger();
