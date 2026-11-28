@@ -43,7 +43,7 @@ public class Login
                 .WithName("GwEquivalent : Login")
                 .WithSummary("Authenticate user and get JWT token")
                 .Produces<RequestToken>(StatusCodes.Status200OK)
-                .Produces(StatusCodes.Status400BadRequest);
+                .Produces(StatusCodes.Status418ImATeapot);
         }
 
         public async Task<IResult> Handle(
@@ -66,7 +66,8 @@ public class Login
 
             if (user == null)
             {
-                return Results.BadRequest("Invalid credentials");
+                //return Results.BadRequest("Invalid credentials");
+                return Results.StatusCode(StatusCodes.Status418ImATeapot);
             }
 
             var hasher = new PasswordHasher<User>();
