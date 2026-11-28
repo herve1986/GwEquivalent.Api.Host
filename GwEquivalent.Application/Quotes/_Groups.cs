@@ -10,6 +10,6 @@ public static class _Groups
     => routeBuilder
     .MapGroup("/api/Quotes")
     .WithTags("Quotes")
-    .WithGroupName("Quotes");
-    //.RequireAuthorization();
+    .WithGroupName("Quotes")
+    .RequireAuthorization();
 }

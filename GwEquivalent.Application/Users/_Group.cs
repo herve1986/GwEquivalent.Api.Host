@@ -10,6 +10,6 @@ public static class _Group
         => routeBuilder
         .MapGroup("/api/User")
         .WithTags("User")
-        .WithGroupName("User");
-        //.RequireAuthorization();
+        .WithGroupName("User")
+        .RequireAuthorization();
 }

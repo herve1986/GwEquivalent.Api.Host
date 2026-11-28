@@ -11,6 +11,6 @@ public static class _Group
       => routeBuilder
         .MapGroup("/api/Stls")
         .WithTags("Stls")
-        .WithGroupName("Stls");
-    //.RequireAuthorization();
+        .WithGroupName("Stls")
+        .RequireAuthorization();
 }
