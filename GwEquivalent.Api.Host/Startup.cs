@@ -10,6 +10,9 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.OpenApi;
 using System.Diagnostics;
 using System.Reflection;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace GwEquivalent.Api.Host;
 
@@ -72,6 +75,23 @@ public static class StartUp
             return new Supabase.Client(url, serviceRoleKey, options);
         });
         services.AddScoped<IImageStorageService, SupabaseImageStorageService>();
+
+        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+           .AddJwtBearer(options =>
+           {
+               options.TokenValidationParameters = new TokenValidationParameters
+               {
+                   ValidateIssuerSigningKey = true,
+                   IssuerSigningKey = new SymmetricSecurityKey(
+                       Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!)),
+                   ValidateIssuer = false,
+                   ValidateAudience = false,
+                   ValidateLifetime = true,
+                   ClockSkew = TimeSpan.Zero
+               };
+           });
+
+        services.AddAuthorization();
 
         return services;
     }
