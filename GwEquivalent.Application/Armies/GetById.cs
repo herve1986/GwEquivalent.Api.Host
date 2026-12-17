@@ -53,6 +53,7 @@ public class GetById
                 .MapGet("/{ArmyId}", Handle)
                 .WithName("GwEquivalent: get army by Id")
                 .WithSummary("Get army by Id")
+                .RequireAuthorization()
                 .Produces<Result>();
         }
 

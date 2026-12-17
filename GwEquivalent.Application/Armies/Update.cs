@@ -41,6 +41,7 @@ public static class Update
                 .MapPut("/{armyId}", Handle)
                 .WithName("GwEquivalent: update army")
                 .WithSummary("Update an army")
+                .RequireAuthorization()
                 .Produces<IEnumerable<Result>>();
         }
 

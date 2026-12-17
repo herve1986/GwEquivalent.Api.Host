@@ -11,7 +11,6 @@ namespace GwEquivalent.Application.Universes
            => routeBuilder
             .MapGroup("/api/Universes")
             .WithTags("Universes")
-            .WithGroupName("Universes")
-            .RequireAuthorization();
+            .WithGroupName("Universes");
     }
 }

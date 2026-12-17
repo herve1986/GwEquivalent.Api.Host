@@ -33,7 +33,6 @@ public static class StartUp
 
         services.AddSwaggerGen(x =>
         {
-            //https://localhost:7292/swagger
 
             x.CustomSchemaIds(type => type.ToString().Replace("+", "."));
             x.SwaggerDoc("v1", new OpenApiInfo

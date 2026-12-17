@@ -10,7 +10,6 @@ namespace GwEquivalent.Application.Armies
         public static RouteGroupBuilder MapGroup(this IEndpointRouteBuilder routeBuilder)
            => routeBuilder.MapGroup("/api/Armies")
               .WithTags("Armies")
-              .WithGroupName("Armies")
-              .RequireAuthorization();
+              .WithGroupName("Armies");
     }
 }

@@ -35,7 +35,9 @@ public static class Delete
                 .MapGroup()
                 .MapDelete("/{armyId}", Handle)
                 .WithName("GwEquivalent: delete army")
-                .WithSummary("Delete an army");
+                .WithSummary("Delete an army")
+                .RequireAuthorization();
+
         }
         public async static Task<IResult> Handle(
             [AsParameters] Request request,

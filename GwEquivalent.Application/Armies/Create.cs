@@ -44,6 +44,7 @@ public static class Create
                 .DisableAntiforgery()
                 .WithName("GwEquivalent: create army")
                 .WithSummary("Create a new army")
+                .RequireAuthorization()
                 .Produces<IEnumerable<Request>>();
         }
 
